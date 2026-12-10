@@ -1,25 +1,26 @@
 import 'package:flutter/material.dart';
 
-class HomeScreen extends StatelessWidget 
-{
+import '../data/sample_events.dart';
+import '../widgets/event_card.dart';
+
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) 
-  {
-    final colors = Theme.of(context).colorScheme;
-
+  Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Nightstar')),
+      appBar: AppBar(title: const Text('nightstar')),
       body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: 
-          [
-            Icon(Icons.nightlife, size: 64, color: colors.primary),
-            const SizedBox(height: 16),
-            const Text('Welcome to nightstar!'),
-          ],
+        // Su schermi larghi (web) la lista non si allarga troppo.
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 700),
+          child: ListView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: sampleEvents.length,
+            itemBuilder: (context, index) {
+              return EventCard(event: sampleEvents[index]);
+            },
+          ),
         ),
       ),
     );
