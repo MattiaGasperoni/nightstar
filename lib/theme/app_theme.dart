@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../models/event.dart';
+
 /// I colori dell'app, in un posto solo.
 class AppColors {
   static const background = Color(0xFF09070F);
@@ -39,4 +41,24 @@ class AppTheme {
       indicatorColor: AppColors.magenta.withValues(alpha: 0.18),
     ),
   );
+}
+
+/// I gradienti degli eventi: ogni tipo di locale ha il suo.
+class AppGradients {
+  static LinearGradient forVenue(VenueType type) {
+    final colors = switch (type) {
+      VenueType.club => [const Color(0xFF7C3AED), const Color(0xFFE11D83)],
+      VenueType.pub => [const Color(0xFF0E7490), const Color(0xFFDB2777)],
+      VenueType.cocktailBar => [
+        const Color(0xFF4338CA),
+        const Color(0xFF06B6D4),
+      ],
+    };
+
+    return LinearGradient(
+      colors: colors,
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+    );
+  }
 }

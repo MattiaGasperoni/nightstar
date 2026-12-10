@@ -1,0 +1,109 @@
+import 'package:flutter/material.dart';
+
+import '../models/event.dart';
+import '../theme/app_theme.dart';
+import '../utils/formatters.dart';
+
+/// La schermata con tutti i dati di un evento.
+class EventDetailScreen extends StatelessWidget {
+  const EventDetailScreen({super.key, required this.event});
+
+  final Event event;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Dettaglio evento')),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 700),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              // Intestazione colorata con tipo di locale e titolo.
+              Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  gradient: AppGradients.forVenue(event.venueType),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      event.venueType.label.toUpperCase(),
+                      style: textTheme.labelMedium?.copyWith(
+                        color: Colors.white70,
+                        letterSpacing: 1.2,
+                      ),
+                    ),
+                    const SizedBox(height: 40),
+                    Text(
+                      event.title,
+                      style: textTheme.headlineMedium?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              // Le informazioni principali.
+              _InfoRow(
+                icon: Icons.place_outlined,
+                text: '${event.venueName} · ${event.city}',
+              ),
+              _InfoRow(
+                icon: Icons.schedule,
+                text: formatDate(event.dateTime),
+              ),
+              _InfoRow(
+                icon: Icons.confirmation_number_outlined,
+                text: formatPrice(event.price),
+              ),
+              const SizedBox(height: 16),
+
+              // La descrizione.
+              Text('Descrizione', style: textTheme.titleMedium),
+              const SizedBox(height: 8),
+              Text(
+                event.description,
+                style: textTheme.bodyLarge?.copyWith(height: 1.5),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Una riga con un'icona e un testo.
+class _InfoRow extends StatelessWidget {
+  const _InfoRow({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          Icon(icon, color: colors.secondary),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(text, style: Theme.of(context).textTheme.bodyLarge),
+          ),
+        ],
+      ),
+    );
+  }
+}
