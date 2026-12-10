@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// I colori dell'app, in un posto solo.
-class AppColors 
-{
+class AppColors {
   static const background = Color(0xFF09070F);
   static const surface = Color(0xFF13101C);
   static const outline = Color(0xFF2E2842);
@@ -16,8 +15,7 @@ class AppColors
 }
 
 /// Il tema scuro dell'app, in stile nightlife.
-class AppTheme 
-{
+class AppTheme {
   static final ThemeData dark = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
@@ -35,6 +33,10 @@ class AppTheme
       backgroundColor: AppColors.background,
       foregroundColor: AppColors.textPrimary,
       elevation: 0,
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: AppColors.surface,
+      indicatorColor: AppColors.magenta.withValues(alpha: 0.18),
     ),
   );
 }

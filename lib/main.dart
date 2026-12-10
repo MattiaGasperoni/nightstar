@@ -1,25 +1,22 @@
 import 'package:flutter/material.dart';
 
-import 'screens/home_screen.dart';
+import 'screens/main_screen.dart';
 import 'theme/app_theme.dart';
 
-void main() 
-{
+void main() {
   runApp(const NightstarApp());
 }
 
-class NightstarApp extends StatelessWidget 
-{
+class NightstarApp extends StatelessWidget {
   const NightstarApp({super.key});
 
   @override
-  Widget build(BuildContext context) 
-  {
+  Widget build(BuildContext context) {
     return MaterialApp(
       title: 'nightstar',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
-      home: const HomeScreen(),
+      home: const MainScreen(),
     );
   }
 }
