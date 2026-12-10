@@ -6,9 +6,9 @@ class FavoritesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Preferiti')),
+      appBar: AppBar(title: const Text('Favorites')),
       body: const Center(
-        child: Text('Qui troverai gli eventi che hai salvato.'),
+        child: Text('There will be your favorite events.'),
       ),
     );
   }

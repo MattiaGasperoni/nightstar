@@ -10,7 +10,7 @@ class HomeScreen extends StatelessWidget
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('nightstar')),
+      appBar: AppBar(title: const Text('Nightstar')),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -18,7 +18,7 @@ class HomeScreen extends StatelessWidget
           [
             Icon(Icons.nightlife, size: 64, color: colors.primary),
             const SizedBox(height: 16),
-            const Text('Gli eventi della notte arriveranno qui.'),
+            const Text('Welcome to nightstar!'),
           ],
         ),
       ),

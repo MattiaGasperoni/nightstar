@@ -33,16 +33,17 @@ class _MainScreenState extends State<MainScreen> {
             _selectedIndex = index;
           });
         },
-        destinations: const [
+        destinations: const 
+        [
           NavigationDestination(
             icon: Icon(Icons.explore_outlined),
             selectedIcon: Icon(Icons.explore),
-            label: 'Scopri',
+            label: 'Discover',
           ),
           NavigationDestination(
             icon: Icon(Icons.favorite_border),
             selectedIcon: Icon(Icons.favorite),
-            label: 'Preferiti',
+            label: 'Favorites',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
