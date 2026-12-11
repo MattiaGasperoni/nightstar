@@ -24,6 +24,7 @@ class AppTheme {
     scaffoldBackgroundColor: AppColors.background,
     colorScheme: const ColorScheme.dark(
       primary: AppColors.magenta,
+      onPrimary: Colors.white,
       secondary: AppColors.cyan,
       tertiary: AppColors.violet,
       surface: AppColors.surface,
@@ -39,6 +40,16 @@ class AppTheme {
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppColors.surface,
       indicatorColor: AppColors.magenta.withValues(alpha: 0.18),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: AppColors.surface,
+      selectedColor: AppColors.magenta.withValues(alpha: 0.25),
+      side: const BorderSide(color: AppColors.outline),
+      labelStyle: const TextStyle(color: AppColors.textPrimary),
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: AppColors.surface,
+      showDragHandle: true,
     ),
   );
 }
