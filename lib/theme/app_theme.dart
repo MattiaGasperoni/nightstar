@@ -36,6 +36,13 @@ class AppTheme {
       backgroundColor: AppColors.background,
       foregroundColor: AppColors.textPrimary,
       elevation: 0,
+      scrolledUnderElevation: 0,
+      surfaceTintColor: Colors.transparent,
+    ),
+    dividerTheme: const DividerThemeData(
+      color: AppColors.outline,
+      space: 1,
+      thickness: 1,
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppColors.surface,

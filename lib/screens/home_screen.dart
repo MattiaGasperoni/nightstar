@@ -215,13 +215,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
               ),
+              const Divider(),
 
               // La lista dei risultati, oppure un messaggio se è vuota.
               Expanded(
                 child: events.isEmpty
                     ? const Center(child: Text('Nessun evento trovato.'))
                     : ListView.builder(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                         itemCount: events.length,
                         itemBuilder: (context, index) {
                           final event = events[index];

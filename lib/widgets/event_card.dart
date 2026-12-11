@@ -17,65 +17,74 @@ class EventCard extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
-      child: Ink(
-        decoration: BoxDecoration(
-          gradient: AppGradients.forVenue(event.venueType),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      event.venueType.label.toUpperCase(),
-                      style: textTheme.labelMedium?.copyWith(
-                        color: Colors.white70,
-                        letterSpacing: 1.2,
+      // Il Material locale fa sì che il gradiente di Ink venga disegnato
+      // dentro la card e non sullo sfondo dell'intera schermata.
+      child: Material(
+        color: Colors.transparent,
+        child: Ink(
+          decoration: BoxDecoration(
+            gradient: AppGradients.forVenue(event.venueType),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        event.venueType.label.toUpperCase(),
+                        style: textTheme.labelMedium?.copyWith(
+                          color: Colors.white70,
+                          letterSpacing: 1.2,
+                        ),
                       ),
-                    ),
-                    const Spacer(),
-                    Text(
-                      formatPrice(event.price),
-                      style: textTheme.titleMedium?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
+                      const Spacer(),
+                      Text(
+                        formatPrice(event.price),
+                        style: textTheme.titleMedium?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  event.title,
-                  style: textTheme.headlineSmall?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
+                    ],
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '${event.venueName} · ${event.city}',
-                  style: textTheme.bodyMedium?.copyWith(color: Colors.white),
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    const Icon(Icons.schedule, size: 16, color: Colors.white70),
-                    const SizedBox(width: 6),
-                    Text(
-                      formatDate(event.dateTime),
-                      style: textTheme.bodyMedium?.copyWith(
+                  const SizedBox(height: 24),
+                  Text(
+                    event.title,
+                    style: textTheme.headlineSmall?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${event.venueName} · ${event.city}',
+                    style: textTheme.bodyMedium?.copyWith(color: Colors.white),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.schedule,
+                        size: 16,
                         color: Colors.white70,
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                      const SizedBox(width: 6),
+                      Text(
+                        formatDate(event.dateTime),
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: Colors.white70,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
