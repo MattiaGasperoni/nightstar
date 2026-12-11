@@ -17,7 +17,7 @@ class NightstarApp extends StatelessWidget
   {
     return MaterialApp(
       title: 'Nightstar',
-      debugShowCheckedModeBanner: false,
+      debugShowCheckedModeBanner: false, // Hide the debug bunner in the app.
       theme: AppTheme.dark,
       home: const MainScreen(),
     );

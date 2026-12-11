@@ -4,7 +4,7 @@ import '../models/event.dart';
 
 /// Prezzo massimo dello slider. Quando il cursore destro è qui,
 /// il prezzo non ha limite superiore.
-const double maxFilterPrice = 30;
+const double maxFilterPrice = 50;
 
 /// Il pannello dal basso per filtrare per tipologia di locale e prezzo.
 class FiltersSheet extends StatefulWidget {

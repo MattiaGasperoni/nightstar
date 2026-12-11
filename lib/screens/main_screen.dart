@@ -2,35 +2,40 @@ import 'package:flutter/material.dart';
 
 import 'account_screen.dart';
 import 'favorites_screen.dart';
-import 'home_screen.dart';
+import 'discover_screen.dart';
 
-/// La schermata che contiene la barra di navigazione in basso.
-class MainScreen extends StatefulWidget {
+// MainScreen contains the navigation bar at the bottom and the three main screens of the app: Home, Favorites, and Account
+// is a StatefulWidget because it needs to keep track of the selected index of the navigation bar for changing screens.
+class MainScreen extends StatefulWidget 
+{
   const MainScreen({super.key});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> {
-  int _selectedIndex = 0;
+class _MainScreenState extends State<MainScreen> 
+{
+  // The index of the currently selected screen in the navigation bar 0
+  int _selectedScreenIndex = 0;
 
-  // Le schermate, nello stesso ordine delle voci della barra.
+  // 
   final List<Widget> _screens = const [
-    HomeScreen(),
+    DiscoverScreen(),
     FavoritesScreen(),
     AccountScreen(),
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) 
+  {
     return Scaffold(
-      body: _screens[_selectedIndex],
+      body: _screens[_selectedScreenIndex],
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
+        selectedIndex: _selectedScreenIndex,
         onDestinationSelected: (index) {
           setState(() {
-            _selectedIndex = index;
+            _selectedScreenIndex = index;
           });
         },
         destinations: const 
@@ -38,7 +43,7 @@ class _MainScreenState extends State<MainScreen> {
           NavigationDestination(
             icon: Icon(Icons.explore_outlined),
             selectedIcon: Icon(Icons.explore),
-            label: 'Discover',
+            label: 'Explore',
           ),
           NavigationDestination(
             icon: Icon(Icons.favorite_border),

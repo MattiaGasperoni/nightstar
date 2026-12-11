@@ -1,19 +1,31 @@
-/// Le tipologie di locale che organizzano eventi.
+// The type of venue 
 enum VenueType 
 {
-  club('Discoteca'),
+  club('Club'),
   pub('Pub'),
   cocktailBar('Cocktail bar');
 
   const VenueType(this.label);
 
-  /// Il nome da mostrare nell'interfaccia.
+  // The label of the venue type, used for display purposes
   final String label;
 }
 
-/// Un evento organizzato da un locale.
+// A generic event organized by a venue
 class Event 
 {
+  final String    id;
+  final String    title;
+  final String    venueName;
+  final String    city;
+  final VenueType venueType;
+  final DateTime  startEventTime;
+  final DateTime  endEventTime;
+  final String    description;
+
+  // Price in euro. If the price is 0, the event is free
+  final double price;
+
   const Event(
   {
     required this.id,
@@ -21,19 +33,9 @@ class Event
     required this.venueName,
     required this.city,
     required this.venueType,
-    required this.dateTime,
+    required this.startEventTime,
+    required this.endEventTime,
     required this.description,
     required this.price,
   });
-
-  final String id;
-  final String title;
-  final String venueName;
-  final String city;
-  final VenueType venueType;
-  final DateTime dateTime;
-  final String description;
-
-  /// Prezzo d'ingresso in euro. 0 significa ingresso gratuito.
-  final double price;
 }

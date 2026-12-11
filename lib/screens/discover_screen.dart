@@ -6,69 +6,96 @@ import '../widgets/event_card.dart';
 import '../widgets/filters_sheet.dart';
 import 'event_detail_screen.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class DiscoverScreen extends StatefulWidget 
+{
+  const DiscoverScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<DiscoverScreen> createState() => _DiscoverScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _DiscoverScreenState extends State<DiscoverScreen> 
+{
   final _searchController = TextEditingController();
+  
+  // The current search query entered by the user
   String _query = '';
 
-  // null significa "nessun filtro" (tutta Italia, tutti i locali).
-  String? _selectedCity;
-  VenueType? _selectedType;
+  // if is null, it means "all cities"
+  String?     _selectedCity;
+
+  // if is null, it means "all types"
+  VenueType?  _selectedType;
+
+  // The current price range selected by the user (0 to maxFilterPrice)
   RangeValues _priceRange = const RangeValues(0, maxFilterPrice);
 
   @override
-  void dispose() {
+  void dispose() 
+  {
     _searchController.dispose();
     super.dispose();
   }
 
-  /// Le città presenti negli eventi, in ordine alfabetico.
-  List<String> get _cities {
+  /// The cities available in the sample events, sorted alphabetically
+  List<String> get _cities 
+  {
     final cities = sampleEvents.map((event) => event.city).toSet().toList();
     cities.sort();
     return cities;
   }
 
-  /// Quanti filtri del pannello sono attivi (tipologia e prezzo).
-  int get _activeFiltersCount {
+  /// Returns the number of active filters in the filter panel (type and price)
+  int get _activeFiltersCount 
+  {
     var count = 0;
-    if (_selectedType != null) count++;
-    if (_priceRange.start > 0 || _priceRange.end < maxFilterPrice) count++;
+
+    if (_selectedType != null) 
+    {
+      count++;
+    }
+    if (_priceRange.start > 0 || _priceRange.end < maxFilterPrice) 
+    {
+      count++;
+    }
+
     return count;
   }
 
-  /// Gli eventi che rispettano ricerca e filtri.
-  List<Event> get _filteredEvents {
+  /// Returns the events that match the search and filters
+  List<Event> get _filteredEvents 
+  {
     final query = _query.trim().toLowerCase();
 
-    return sampleEvents.where((event) {
+    return sampleEvents.where((event) 
+    {
+      // Check if the event matches the search query (title, venue name, or city)
       final matchesText =
           event.title.toLowerCase().contains(query) ||
           event.venueName.toLowerCase().contains(query) ||
           event.city.toLowerCase().contains(query);
+
+      // Check if the event matches the selected city (or all cities if null)
       final matchesCity = _selectedCity == null || event.city == _selectedCity;
-      final matchesType =
-          _selectedType == null || event.venueType == _selectedType;
-      // Se il cursore destro è al massimo, non c'è un limite superiore.
-      final matchesPrice =
-          event.price >= _priceRange.start &&
+
+      // Check if the event matches the selected type
+      final matchesType = _selectedType == null || event.venueType == _selectedType;
+
+      // If the right cursor is at the maximum, there is no upper limit
+      final matchesPrice = event.price >= _priceRange.start &&
           (_priceRange.end >= maxFilterPrice || event.price <= _priceRange.end);
 
       return matchesText && matchesCity && matchesType && matchesPrice;
     }).toList();
   }
 
-  /// Apre l'elenco delle città.
-  void _pickCity() {
+  /// Opens a bottom sheet to select a city for filtering 
+  void _pickCity() 
+  {
     showModalBottomSheet<void>(
       context: context,
-      builder: (sheetContext) {
+      builder: (sheetContext) 
+      {
         return SafeArea(
           child: ListView(
             shrinkWrap: true,
@@ -82,10 +109,10 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// Una riga dell'elenco città. Con city == null significa "Tutta l'Italia".
+  /// A tile for each city in the list. With city == null it means "All of Italy"
   Widget _cityTile(BuildContext sheetContext, String? city) {
     return ListTile(
-      title: Text(city ?? "Tutta l'Italia"),
+      title: Text(city ?? "All of Italy"),
       trailing: _selectedCity == city ? const Icon(Icons.check) : null,
       onTap: () {
         setState(() {
@@ -96,18 +123,22 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// Apre il pannello dei filtri.
-  void _openFilters() {
+  /// Opens the filters panel
+  void _openFilters() 
+  {
     showModalBottomSheet<void>(
       context: context,
-      builder: (sheetContext) {
+      builder: (sheetContext) 
+      {
         return FiltersSheet(
           initialType: _selectedType,
           initialPriceRange: _priceRange,
-          onApply: (type, priceRange) {
-            setState(() {
+          onApply: (type, priceRange) 
+          {
+            setState(() 
+            {
               _selectedType = type;
-              _priceRange = priceRange;
+              _priceRange   = priceRange;
             });
           },
         );
@@ -116,39 +147,45 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+  Widget build(BuildContext context) 
+  {
+    final colors    = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final events = _filteredEvents;
+    final events    = _filteredEvents;
 
     return Scaffold(
       appBar: AppBar(title: const Text('nightstar')),
       body: Center(
-        // Su schermi larghi (web) il contenuto non si allarga troppo.
+        // The ConstrainedBox limits the width of the content to 700 pixels, so that on large screens it doesn't stretch too much.
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 700),
           child: Column(
-            children: [
-              // La barra di ricerca.
+            children: 
+            [
+              // The search bar at the top of the screen
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                 child: TextField(
                   controller: _searchController,
-                  onChanged: (value) {
-                    setState(() {
+                  onChanged: (value) 
+                  {
+                    setState(() 
+                    {
                       _query = value;
                     });
                   },
                   decoration: InputDecoration(
-                    hintText: 'Cerca per evento, locale o città',
+                    hintText: 'Search for events, venues, or cities',
                     prefixIcon: const Icon(Icons.search),
                     suffixIcon: _query.isEmpty
                         ? null
                         : IconButton(
                             icon: const Icon(Icons.close),
-                            onPressed: () {
+                            onPressed: () 
+                            {
                               _searchController.clear();
-                              setState(() {
+                              setState(() 
+                              {
                                 _query = '';
                               });
                             },
@@ -167,7 +204,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-              // La città in cui cerchiamo (di default tutta Italia).
+              // The city in which we are searching (by default all of Italy).
               Align(
                 alignment: Alignment.centerLeft,
                 child: InkWell(
@@ -181,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Icon(Icons.place_outlined, color: colors.secondary),
                         const SizedBox(width: 8),
                         Text(
-                          _selectedCity ?? "Tutta l'Italia",
+                          _selectedCity ?? "All of Italy",
                           style: textTheme.titleSmall,
                         ),
                         const Icon(Icons.arrow_drop_down),
@@ -191,7 +228,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-              // Il bottone dei filtri e il numero di risultati.
+              // The filter button and the number of results.
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 child: Row(
@@ -201,13 +238,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       icon: const Icon(Icons.tune),
                       label: Text(
                         _activeFiltersCount == 0
-                            ? 'Filtri'
-                            : 'Filtri ($_activeFiltersCount)',
+                            ? 'Filters'
+                            : 'Filters ($_activeFiltersCount)',
                       ),
                     ),
                     const Spacer(),
                     Text(
-                      events.length == 1 ? '1 evento' : '${events.length} eventi',
+                      events.length == 1 ? '1 event' : '${events.length} events',
                       style: textTheme.bodyMedium?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -215,12 +252,41 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
               ),
+              
+              // A divider between the filters and the list of results
               const Divider(),
 
-              // La lista dei risultati, oppure un messaggio se è vuota.
+              // The list of results, or a message if it is empty.
               Expanded(
                 child: events.isEmpty
-                    ? const Center(child: Text('Nessun evento trovato.'))
+                    ? Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Center(
+                              child: Text(
+                                _query.isEmpty
+                                    ? 'No events found.\nTry changing the filters.'
+                                    : 'No events found for "$_query".\nTry changing the search or filters.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: colors.onSurfaceVariant,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          
+
+                            const SizedBox(height: 12),
+                            Icon(
+                              Icons.search_off_rounded,
+                              size: 48,
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ],
+                        ),
+                      )
                     : ListView.builder(
                         padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                         itemCount: events.length,

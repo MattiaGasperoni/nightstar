@@ -15,7 +15,7 @@ class EventDetailScreen extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Dettaglio evento')),
+      appBar: AppBar(title: const Text('Event Details')),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 700),
@@ -59,7 +59,7 @@ class EventDetailScreen extends StatelessWidget {
               ),
               _InfoRow(
                 icon: Icons.schedule,
-                text: formatDate(event.dateTime),
+                text: '${formatDate(event.startEventTime)} - ${formatDate(event.endEventTime)}',
               ),
               _InfoRow(
                 icon: Icons.confirmation_number_outlined,
@@ -68,7 +68,7 @@ class EventDetailScreen extends StatelessWidget {
               const SizedBox(height: 16),
 
               // La descrizione.
-              Text('Descrizione', style: textTheme.titleMedium),
+              Text('Description', style: textTheme.titleMedium),
               const SizedBox(height: 8),
               Text(
                 event.description,

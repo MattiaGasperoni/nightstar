@@ -12,9 +12,24 @@ class EventCard extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) 
+  {
     final textTheme = Theme.of(context).textTheme;
 
+    final endHour   = event.endEventTime.hour;
+    final endMinute = event.endEventTime.minute;
+
+    // Formatta l'orario: "5" se i minuti sono 0, altrimenti "5:30" o "0:30"
+    final timeStr = endMinute == 0
+        ? '$endHour'
+        : '$endHour:${endMinute.toString().padLeft(2, '0')}';
+
+    // Aggiunge " am" solo se l'ora è compresa tra mezzanotte (0) e le 6 del mattino (6)
+    final suffix = (endHour >= 0 && endHour <= 6) ? ' am' : '';
+
+    final String endEventDate = '$timeStr$suffix';
+
+    
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       // Il Material locale fa sì che il gradiente di Ink venga disegnato
@@ -76,7 +91,7 @@ class EventCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        formatDate(event.dateTime),
+                        '${formatDate(event.startEventTime)} - $endEventDate',
                         style: textTheme.bodyMedium?.copyWith(
                           color: Colors.white70,
                         ),
