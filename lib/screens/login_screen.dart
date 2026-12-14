@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/sample_users.dart';
 import '../models/app_user.dart';
 import '../utils/validators.dart';
+import 'register_screen.dart';
 
 // The sign in form
 class LoginScreen extends StatefulWidget
@@ -127,7 +128,20 @@ class _LoginScreenState extends State<LoginScreen>
                     onPressed: _submit,
                     child: const Text('Sign in'),
                   ),
-
+                  // The link to the registration form
+                  TextButton(
+                    onPressed: ()
+                    {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              RegisterScreen(onLogin: widget.onLogin),
+                        ),
+                      );
+                    },
+                    child: const Text('Create an account'),
+                  ),
                   // A reminder of the demo accounts (temporary)
                   const SizedBox(height: 32),
                   Text(

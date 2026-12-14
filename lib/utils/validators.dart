@@ -27,3 +27,35 @@ String? validateEmail(String? value)
 
   return null;
 }
+
+/// Checks the name chosen during the registration
+String? validateDisplayName(String? value)
+{
+  final text = value?.trim() ?? '';
+
+  if (text.length < 2)
+  {
+    return 'Enter at least 2 characters';
+  }
+  if (text.length > 60)
+  {
+    return 'Use at most 60 characters';
+  }
+
+  return null;
+}
+
+/// Checks the password chosen during the registration
+String? validateNewPassword(String? value)
+{
+  if (value == null || value.isEmpty)
+  {
+    return 'Choose a password';
+  }
+  if (value.length < 6)
+  {
+    return 'Use at least 6 characters';
+  }
+
+  return null;
+}
