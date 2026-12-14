@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/app_user.dart';
 import '../models/event.dart';
 import 'account_screen.dart';
 import 'favorites_screen.dart';
@@ -24,6 +25,9 @@ class _MainScreenState extends State<MainScreen>
   // Discover, Favorites and the detail screen all need to share it.
   final Set<String> _favoriteIds = {};
 
+  // The signed in user. If it is null, nobody is signed in.
+  AppUser? _currentUser;
+
   /// Adds the event to the favorites, or removes it if it is already there
   void _toggleFavorite(Event event) 
   {
@@ -40,12 +44,30 @@ class _MainScreenState extends State<MainScreen>
     });
   }
 
+  /// Saves the user that has just signed in
+  void _login(AppUser user)
+  {
+    setState(()
+    {
+      _currentUser = user;
+    });
+  }
+
+  /// Signs the current user out
+  void _logout()
+  {
+    setState(()
+    {
+      _currentUser = null;
+    });
+  }
+
   @override
   Widget build(BuildContext context) 
   {
     // The screens, in the same order as the items of the navigation bar.
     // The list is built here (not as a field) because the screens receive
-    // the favorites, which change over time.
+    // data that changes over time (favorites, current user).
     final screens = [
       DiscoverScreen(
         favoriteIds: _favoriteIds,
@@ -55,7 +77,11 @@ class _MainScreenState extends State<MainScreen>
         favoriteIds: _favoriteIds,
         onToggleFavorite: _toggleFavorite,
       ),
-      const AccountScreen(),
+      AccountScreen(
+        user: _currentUser,
+        onLogin: _login,
+        onLogout: _logout,
+      ),
     ];
 
     return Scaffold(
