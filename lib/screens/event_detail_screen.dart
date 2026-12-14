@@ -5,17 +5,60 @@ import '../theme/app_theme.dart';
 import '../utils/formatters.dart';
 
 /// La schermata con tutti i dati di un evento.
-class EventDetailScreen extends StatelessWidget {
-  const EventDetailScreen({super.key, required this.event});
+class EventDetailScreen extends StatefulWidget {
+  const EventDetailScreen({
+    super.key,
+    required this.event,
+    required this.isFavorite,
+    required this.onToggleFavorite,
+  });
 
   final Event event;
 
+  /// Se l'evento è tra i preferiti nel momento in cui si apre la schermata.
+  final bool isFavorite;
+
+  /// Aggiunge o toglie l'evento dai preferiti (lista condivisa in MainScreen).
+  final VoidCallback onToggleFavorite;
+
+  @override
+  State<EventDetailScreen> createState() => _EventDetailScreenState();
+}
+
+class _EventDetailScreenState extends State<EventDetailScreen> {
+  // Copia locale: questa schermata sta sopra MainScreen e non si
+  // ridisegna quando cambia la lista condivisa, quindi tiene il proprio stato.
+  late bool _isFavorite;
+
+  @override
+  void initState() {
+    super.initState();
+    _isFavorite = widget.isFavorite;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final event     = widget.event;
+    final colors    = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Event Details')),
+      appBar: AppBar(
+        title: const Text('Event Details'),
+        actions: [
+          IconButton(
+            tooltip: _isFavorite ? 'Remove from favorites' : 'Add to favorites',
+            icon: Icon(_isFavorite ? Icons.favorite : Icons.favorite_border),
+            color: _isFavorite ? colors.primary : null,
+            onPressed: () {
+              widget.onToggleFavorite();
+              setState(() {
+                _isFavorite = !_isFavorite;
+              });
+            },
+          ),
+        ],
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 700),

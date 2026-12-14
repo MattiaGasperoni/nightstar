@@ -8,7 +8,16 @@ import 'event_detail_screen.dart';
 
 class DiscoverScreen extends StatefulWidget 
 {
-  const DiscoverScreen({super.key});
+  const DiscoverScreen({
+    super.key,
+    required this.favoriteIds,
+    required this.onToggleFavorite,
+  });
+
+  // The ids of the favorite events and the function to add/remove one.
+  // Both come from MainScreen, which owns the shared favorites list.
+  final Set<String> favoriteIds;
+  final ValueChanged<Event> onToggleFavorite;
 
   @override
   State<DiscoverScreen> createState() => _DiscoverScreenState();
@@ -294,12 +303,20 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                           final event = events[index];
                           return EventCard(
                             event: event,
+                            isFavorite: widget.favoriteIds.contains(event.id),
+                            onFavoriteTap: () => widget.onToggleFavorite(event),
                             onTap: () {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) =>
-                                      EventDetailScreen(event: event),
+                                  builder: (context) => EventDetailScreen(
+                                    event: event,
+                                    isFavorite: widget.favoriteIds.contains(
+                                      event.id,
+                                    ),
+                                    onToggleFavorite: () =>
+                                        widget.onToggleFavorite(event),
+                                  ),
                                 ),
                               );
                             },

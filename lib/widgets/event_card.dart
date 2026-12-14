@@ -6,10 +6,22 @@ import '../utils/formatters.dart';
 
 /// La card che rappresenta un evento in un elenco.
 class EventCard extends StatelessWidget {
-  const EventCard({super.key, required this.event, required this.onTap});
+  const EventCard({
+    super.key,
+    required this.event,
+    required this.onTap,
+    required this.isFavorite,
+    required this.onFavoriteTap,
+  });
 
   final Event event;
   final VoidCallback onTap;
+
+  /// True se l'evento è tra i preferiti (cuore pieno).
+  final bool isFavorite;
+
+  /// Chiamata quando si tocca il cuore.
+  final VoidCallback onFavoriteTap;
 
   @override
   Widget build(BuildContext context) 
@@ -29,7 +41,6 @@ class EventCard extends StatelessWidget {
 
     final String endEventDate = '$timeStr$suffix';
 
-    
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       // Il Material locale fa sì che il gradiente di Ink venga disegnato
@@ -66,9 +77,23 @@ class EventCard extends StatelessWidget {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
+                      const SizedBox(width: 8),
+                      // Il cuore dei preferiti.
+                      IconButton(
+                        onPressed: onFavoriteTap,
+                        tooltip: isFavorite
+                            ? 'Remove from favorites'
+                            : 'Add to favorites',
+                        padding: const EdgeInsets.all(4),
+                        constraints: const BoxConstraints(),
+                        icon: Icon(
+                          isFavorite ? Icons.favorite : Icons.favorite_border,
+                          color: Colors.white,
+                        ),
+                      ),
                     ],
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
                   Text(
                     event.title,
                     style: textTheme.headlineSmall?.copyWith(

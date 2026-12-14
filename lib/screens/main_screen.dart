@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/event.dart';
 import 'account_screen.dart';
 import 'favorites_screen.dart';
 import 'discover_screen.dart';
@@ -19,18 +20,46 @@ class _MainScreenState extends State<MainScreen>
   // The index of the currently selected screen in the navigation bar 0
   int _selectedScreenIndex = 0;
 
-  // 
-  final List<Widget> _screens = const [
-    DiscoverScreen(),
-    FavoritesScreen(),
-    AccountScreen(),
-  ];
+  // The ids of the events saved as favorites. It lives here because
+  // Discover, Favorites and the detail screen all need to share it.
+  final Set<String> _favoriteIds = {};
+
+  /// Adds the event to the favorites, or removes it if it is already there
+  void _toggleFavorite(Event event) 
+  {
+    setState(() 
+    {
+      if (_favoriteIds.contains(event.id)) 
+      {
+        _favoriteIds.remove(event.id);
+      } 
+      else 
+      {
+        _favoriteIds.add(event.id);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) 
   {
+    // The screens, in the same order as the items of the navigation bar.
+    // The list is built here (not as a field) because the screens receive
+    // the favorites, which change over time.
+    final screens = [
+      DiscoverScreen(
+        favoriteIds: _favoriteIds,
+        onToggleFavorite: _toggleFavorite,
+      ),
+      FavoritesScreen(
+        favoriteIds: _favoriteIds,
+        onToggleFavorite: _toggleFavorite,
+      ),
+      const AccountScreen(),
+    ];
+
     return Scaffold(
-      body: _screens[_selectedScreenIndex],
+      body: screens[_selectedScreenIndex],
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedScreenIndex,
         onDestinationSelected: (index) {
