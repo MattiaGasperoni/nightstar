@@ -5,6 +5,7 @@ import '../models/event.dart';
 import 'account_screen.dart';
 import 'favorites_screen.dart';
 import 'discover_screen.dart';
+import 'my_events_screen.dart';
 
 // MainScreen contains the navigation bar at the bottom and the three main screens of the app: Home, Favorites, and Account
 // is a StatefulWidget because it needs to keep track of the selected index of the navigation bar for changing screens.
@@ -65,20 +66,28 @@ class _MainScreenState extends State<MainScreen>
   @override
   Widget build(BuildContext context) 
   {
+    // A venue manager sees "My events" instead of "Favorites"
+    final user      = _currentUser;
+    final isManager = user != null && user.isManager;
+
     // The screens, in the same order as the items of the navigation bar.
     // The list is built here (not as a field) because the screens receive
     // data that changes over time (favorites, current user).
     final screens = [
       DiscoverScreen(
         favoriteIds: _favoriteIds,
-        onToggleFavorite: _toggleFavorite,
+        // Without the function, the hearts are hidden (managers have no favorites)
+        onToggleFavorite: isManager ? null : _toggleFavorite,
       ),
-      FavoritesScreen(
-        favoriteIds: _favoriteIds,
-        onToggleFavorite: _toggleFavorite,
-      ),
+      if (isManager)
+        MyEventsScreen(user: user)
+      else
+        FavoritesScreen(
+          favoriteIds: _favoriteIds,
+          onToggleFavorite: _toggleFavorite,
+        ),
       AccountScreen(
-        user: _currentUser,
+        user: user,
         onLogin: _login,
         onLogout: _logout,
       ),
@@ -93,19 +102,25 @@ class _MainScreenState extends State<MainScreen>
             _selectedScreenIndex = index;
           });
         },
-        destinations: const 
-        [
-          NavigationDestination(
+        destinations: [
+          const NavigationDestination(
             icon: Icon(Icons.explore_outlined),
             selectedIcon: Icon(Icons.explore),
             label: 'Explore',
           ),
-          NavigationDestination(
-            icon: Icon(Icons.favorite_border),
-            selectedIcon: Icon(Icons.favorite),
-            label: 'Favorites',
-          ),
-          NavigationDestination(
+          if (isManager)
+            const NavigationDestination(
+              icon: Icon(Icons.celebration_outlined),
+              selectedIcon: Icon(Icons.celebration),
+              label: 'My events',
+            )
+          else
+            const NavigationDestination(
+              icon: Icon(Icons.favorite_border),
+              selectedIcon: Icon(Icons.favorite),
+              label: 'Favorites',
+            ),
+          const NavigationDestination(
             icon: Icon(Icons.person_outline),
             selectedIcon: Icon(Icons.person),
             label: 'Account',

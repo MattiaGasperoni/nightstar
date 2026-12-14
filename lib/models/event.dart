@@ -15,6 +15,10 @@ enum VenueType
 class Event 
 {
   final String    id;
+
+  // The id of the user (the venue manager) who created the event
+  final String    ownerId;
+
   final String    title;
   final String    venueName;
   final String    city;
@@ -29,6 +33,7 @@ class Event
   const Event(
   {
     required this.id,
+    required this.ownerId,
     required this.title,
     required this.venueName,
     required this.city,

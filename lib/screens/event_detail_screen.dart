@@ -9,8 +9,8 @@ class EventDetailScreen extends StatefulWidget {
   const EventDetailScreen({
     super.key,
     required this.event,
-    required this.isFavorite,
-    required this.onToggleFavorite,
+    this.isFavorite = false,
+    this.onToggleFavorite,
   });
 
   final Event event;
@@ -19,7 +19,8 @@ class EventDetailScreen extends StatefulWidget {
   final bool isFavorite;
 
   /// Aggiunge o toglie l'evento dai preferiti (lista condivisa in MainScreen).
-  final VoidCallback onToggleFavorite;
+  /// Se è null, il cuore non viene mostrato.
+  final VoidCallback? onToggleFavorite;
 
   @override
   State<EventDetailScreen> createState() => _EventDetailScreenState();
@@ -46,17 +47,18 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       appBar: AppBar(
         title: const Text('Event Details'),
         actions: [
-          IconButton(
-            tooltip: _isFavorite ? 'Remove from favorites' : 'Add to favorites',
-            icon: Icon(_isFavorite ? Icons.favorite : Icons.favorite_border),
-            color: _isFavorite ? colors.primary : null,
-            onPressed: () {
-              widget.onToggleFavorite();
-              setState(() {
-                _isFavorite = !_isFavorite;
-              });
-            },
-          ),
+          if (widget.onToggleFavorite != null)
+            IconButton(
+              tooltip: _isFavorite ? 'Remove from favorites' : 'Add to favorites',
+              icon: Icon(_isFavorite ? Icons.favorite : Icons.favorite_border),
+              color: _isFavorite ? colors.primary : null,
+              onPressed: () {
+                widget.onToggleFavorite?.call();
+                setState(() {
+                  _isFavorite = !_isFavorite;
+                });
+              },
+            ),
         ],
       ),
       body: Center(

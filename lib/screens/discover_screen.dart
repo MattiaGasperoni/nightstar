@@ -11,13 +11,14 @@ class DiscoverScreen extends StatefulWidget
   const DiscoverScreen({
     super.key,
     required this.favoriteIds,
-    required this.onToggleFavorite,
+    this.onToggleFavorite,
   });
 
   // The ids of the favorite events and the function to add/remove one.
   // Both come from MainScreen, which owns the shared favorites list.
+  // If onToggleFavorite is null (venue managers), the hearts are hidden.
   final Set<String> favoriteIds;
-  final ValueChanged<Event> onToggleFavorite;
+  final ValueChanged<Event>? onToggleFavorite;
 
   @override
   State<DiscoverScreen> createState() => _DiscoverScreenState();
@@ -299,12 +300,19 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                     : ListView.builder(
                         padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                         itemCount: events.length,
-                        itemBuilder: (context, index) {
+                        itemBuilder: (context, index) 
+                        {
                           final event = events[index];
+
+                          // null when the hearts must be hidden
+                          final toggleFavorite = widget.onToggleFavorite;
+
                           return EventCard(
                             event: event,
                             isFavorite: widget.favoriteIds.contains(event.id),
-                            onFavoriteTap: () => widget.onToggleFavorite(event),
+                            onFavoriteTap: toggleFavorite == null
+                                ? null
+                                : () => toggleFavorite(event),
                             onTap: () {
                               Navigator.push(
                                 context,
@@ -314,8 +322,9 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                                     isFavorite: widget.favoriteIds.contains(
                                       event.id,
                                     ),
-                                    onToggleFavorite: () =>
-                                        widget.onToggleFavorite(event),
+                                    onToggleFavorite: toggleFavorite == null
+                                        ? null
+                                        : () => toggleFavorite(event),
                                   ),
                                 ),
                               );

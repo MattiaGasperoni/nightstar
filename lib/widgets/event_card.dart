@@ -10,8 +10,8 @@ class EventCard extends StatelessWidget {
     super.key,
     required this.event,
     required this.onTap,
-    required this.isFavorite,
-    required this.onFavoriteTap,
+    this.isFavorite = false,
+    this.onFavoriteTap,
   });
 
   final Event event;
@@ -20,8 +20,8 @@ class EventCard extends StatelessWidget {
   /// True se l'evento è tra i preferiti (cuore pieno).
   final bool isFavorite;
 
-  /// Chiamata quando si tocca il cuore.
-  final VoidCallback onFavoriteTap;
+  /// Chiamata quando si tocca il cuore. Se è null, il cuore non viene mostrato.
+  final VoidCallback? onFavoriteTap;
 
   @override
   Widget build(BuildContext context) 
@@ -77,23 +77,25 @@ class EventCard extends StatelessWidget {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      // Il cuore dei preferiti.
-                      IconButton(
-                        onPressed: onFavoriteTap,
-                        tooltip: isFavorite
-                            ? 'Remove from favorites'
-                            : 'Add to favorites',
-                        padding: const EdgeInsets.all(4),
-                        constraints: const BoxConstraints(),
-                        icon: Icon(
-                          isFavorite ? Icons.favorite : Icons.favorite_border,
-                          color: Colors.white,
+                      // Il cuore dei preferiti, solo se la schermata lo prevede.
+                      if (onFavoriteTap != null) ...[
+                        const SizedBox(width: 8),
+                        IconButton(
+                          onPressed: onFavoriteTap,
+                          tooltip: isFavorite
+                              ? 'Remove from favorites'
+                              : 'Add to favorites',
+                          padding: const EdgeInsets.all(4),
+                          constraints: const BoxConstraints(),
+                          icon: Icon(
+                            isFavorite ? Icons.favorite : Icons.favorite_border,
+                            color: Colors.white,
+                          ),
                         ),
-                      ),
+                      ],
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: onFavoriteTap == null ? 24 : 16),
                   Text(
                     event.title,
                     style: textTheme.headlineSmall?.copyWith(

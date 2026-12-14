@@ -1,9 +1,16 @@
 import '../models/event.dart';
 
+// The id of the demo venue manager (see sample_users.dart): owner of Club Aurora
+const String _clubAuroraOwnerId = 'u2';
+
+// Placeholder owner of all the other sample events. No user has this id.
+const String _demoOwnerId = 'demo-owner';
+
 /// Eventi di esempio, usati finché non avremo un database.
 final List<Event> sampleEvents = [
   Event(
     id: '1',
+    ownerId: _clubAuroraOwnerId,
     title: 'Notte Neon',
     venueName: 'Club Aurora',
     city: 'Roma',
@@ -17,6 +24,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '2',
+    ownerId: _demoOwnerId,
     title: 'Quiz Night & Birre Artigianali',
     venueName: 'The Hop House',
     city: 'Milano',
@@ -30,6 +38,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '3',
+    ownerId: _demoOwnerId,
     title: 'Aperitivo al Tramonto',
     venueName: 'Velvet Lounge',
     city: 'Roma',
@@ -43,6 +52,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '4',
+    ownerId: _demoOwnerId,
     title: 'Techno Warehouse',
     venueName: 'Officina 12',
     city: 'Bologna',
@@ -56,6 +66,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '5',
+    ownerId: _demoOwnerId,
     title: 'Live Music Friday',
     venueName: 'The Black Barrel',
     city: 'Bologna',
@@ -69,6 +80,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '6',
+    ownerId: _demoOwnerId,
     title: 'Cocktail Masterclass',
     venueName: 'Midnight Spritz',
     city: 'Milano',
@@ -82,6 +94,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '7',
+    ownerId: _demoOwnerId,
     title: 'Capodanno Anni \'90',
     venueName: 'Palazzo Reale Club',
     city: 'Torino',
@@ -95,6 +108,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '8',
+    ownerId: _demoOwnerId,
     title: 'Stand-Up Comedy Night',
     venueName: 'Off Topic Pub',
     city: 'Torino',
@@ -108,6 +122,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '9',
+    ownerId: _demoOwnerId,
     title: 'Jazz & Gin Tasting',
     venueName: 'Botanica Speakeasy',
     city: 'Firenze',
@@ -121,6 +136,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '10',
+    ownerId: _demoOwnerId,
     title: 'Reggaeton & Latin Vibes',
     venueName: 'La Isla Club',
     city: 'Napoli',
@@ -134,6 +150,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '11',
+    ownerId: _demoOwnerId,
     title: 'Champions & Birra: Serata Maxischermo',
     venueName: 'Old Dubliner',
     city: 'Roma',
@@ -147,6 +164,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '12',
+    ownerId: _demoOwnerId,
     title: 'Silent Disco in Terrazza',
     venueName: 'Skyline Bar',
     city: 'Napoli',
@@ -160,6 +178,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '13',
+    ownerId: _demoOwnerId,
     title: 'Karaoke Trash & Indie',
     venueName: 'Cantina Social',
     city: 'Firenze',
@@ -173,6 +192,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '14',
+    ownerId: _demoOwnerId,
     title: 'Vinyl Only: House & Disco',
     venueName: 'Groove Basement',
     city: 'Milano',
@@ -186,6 +206,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '15',
+    ownerId: _demoOwnerId,
     title: 'Serata Giochi da Tavolo & Idromele',
     venueName: 'La Taverna del Drago',
     city: 'Bologna',
@@ -199,6 +220,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '16',
+    ownerId: _demoOwnerId,
     title: 'Burlesque & Velvet Cabaret',
     venueName: 'Le Rouge',
     city: 'Milano',
@@ -212,6 +234,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '17',
+    ownerId: _demoOwnerId,
     title: 'Drum & Bass Night',
     venueName: 'Bunker 84',
     city: 'Torino',
@@ -225,6 +248,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '18',
+    ownerId: _demoOwnerId,
     title: 'Acoustic Sunday Brunch & Spritz',
     venueName: 'Giardino d\'Inverno',
     city: 'Firenze',
@@ -238,6 +262,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '19',
+    ownerId: _demoOwnerId,
     title: 'Torneo di Freccette & Birra a Caduta',
     venueName: 'Crossroads Tavern',
     city: 'Napoli',
@@ -251,6 +276,7 @@ final List<Event> sampleEvents = [
   ),
   Event(
     id: '20',
+    ownerId: _clubAuroraOwnerId,
     title: 'Afterhours Sunrise Session',
     venueName: 'Club Aurora',
     city: 'Roma',
